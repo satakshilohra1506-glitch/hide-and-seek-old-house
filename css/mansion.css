@@ -1,0 +1,398 @@
+/* Mansion Styling */
+
+/* Room Styling */
+.room {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+/* Furniture Base Styles */
+.furniture {
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.furniture:hover {
+    filter: brightness(1.2);
+}
+
+.furniture.interactive {
+    border: 2px solid #ffd700;
+}
+
+/* Specific Furniture Types */
+.bed {
+    width: 120px;
+    height: 80px;
+    background: rgba(150, 100, 80, 0.8);
+    border: 2px solid #8b6f47;
+    border-radius: 5px;
+}
+
+.closet {
+    width: 80px;
+    height: 120px;
+    background: linear-gradient(90deg, rgba(100, 80, 60, 0.8), rgba(120, 100, 80, 0.8));
+    border: 2px solid #8b6f47;
+    border-radius: 3px;
+}
+
+.closet::before {
+    content: '🚪';
+    position: absolute;
+    font-size: 3em;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.bookshelf {
+    width: 100px;
+    height: 150px;
+    background: linear-gradient(90deg, rgba(90, 60, 30, 0.8), rgba(110, 80, 50, 0.8));
+    border: 2px solid #8b6f47;
+}
+
+.bookshelf::before {
+    content: '📚';
+    position: absolute;
+    font-size: 2em;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.7;
+}
+
+.sofa {
+    width: 140px;
+    height: 60px;
+    background: rgba(120, 80, 60, 0.8);
+    border: 2px solid #8b6f47;
+    border-radius: 10px;
+}
+
+.cabinet {
+    width: 70px;
+    height: 110px;
+    background: linear-gradient(90deg, rgba(100, 60, 40, 0.8), rgba(120, 80, 60, 0.8));
+    border: 2px solid #8b6f47;
+}
+
+.cabinet::before {
+    content: '🗄️';
+    position: absolute;
+    font-size: 2.5em;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.wardrobe {
+    width: 80px;
+    height: 140px;
+    background: linear-gradient(90deg, rgba(80, 50, 30, 0.8), rgba(100, 70, 50, 0.8));
+    border: 2px solid #8b6f47;
+    border-radius: 3px;
+}
+
+.table {
+    width: 100px;
+    height: 60px;
+    background: rgba(120, 90, 60, 0.7);
+    border: 2px solid #8b6f47;
+}
+
+.chair {
+    width: 40px;
+    height: 40px;
+    background: rgba(100, 70, 50, 0.8);
+    border: 1px solid #8b6f47;
+    border-radius: 3px;
+}
+
+.curtains {
+    width: 80px;
+    height: 180px;
+    background: rgba(80, 40, 20, 0.9);
+    border: 1px solid #6b4423;
+}
+
+.curtains::before {
+    content: '🪟';
+    position: absolute;
+    font-size: 3em;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.storage-box {
+    width: 60px;
+    height: 50px;
+    background: rgba(100, 80, 60, 0.7);
+    border: 2px solid #8b6f47;
+}
+
+.storage-box::before {
+    content: '📦';
+    position: absolute;
+    font-size: 1.5em;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Hidden Elements */
+.hidden-spot {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hidden-spot.revealed {
+    display: block;
+    opacity: 1;
+    pointer-events: auto;
+    animation: reveal 0.5s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Locked Door/Room */
+.locked {
+    opacity: 0.5;
+    border: 2px dashed #ff6b6b !important;
+}
+
+.locked::after {
+    content: '🔒';
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    font-size: 1.5em;
+    background: rgba(255, 107, 107, 0.9);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Unlocked indicator */
+.unlocked {
+    border: 2px solid #7bc043 !important;
+}
+
+.unlocked::after {
+    content: '✓';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 1.2em;
+    color: #7bc043;
+    background: rgba(123, 192, 67, 0.9);
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* Player Character */
+.player-character {
+    width: 30px;
+    height: 40px;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5em;
+    border-radius: 50%;
+    transition: all 0.1s ease;
+}
+
+.player-character.player-1 {
+    background: rgba(100, 150, 255, 0.7);
+    border: 2px solid #6496ff;
+}
+
+.player-character.player-2 {
+    background: rgba(255, 100, 100, 0.7);
+    border: 2px solid #ff6464;
+}
+
+.player-character.player-3 {
+    background: rgba(100, 255, 100, 0.7);
+    border: 2px solid #64ff64;
+}
+
+.player-character.player-4 {
+    background: rgba(255, 200, 50, 0.7);
+    border: 2px solid #ffc832;
+}
+
+.player-name-label {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: #ffd700;
+    padding: 0.2em 0.5em;
+    border-radius: 3px;
+    font-size: 0.8em;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Items on Ground */
+.ground-item {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    font-size: 1.2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ground-item:hover {
+    transform: scale(1.3);
+}
+
+.ground-item.key {
+    background: rgba(255, 215, 0, 0.3);
+    border: 1px solid #ffd700;
+    border-radius: 50%;
+}
+
+.ground-item.key::before {
+    content: '🔑';
+}
+
+.ground-item.puzzle {
+    background: rgba(150, 150, 255, 0.3);
+    border: 1px solid #9696ff;
+    border-radius: 50%;
+}
+
+.ground-item.puzzle::before {
+    content: '🧩';
+}
+
+/* Interactive Hints */
+.interaction-prompt {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: #ffd700;
+    padding: 0.5em 1em;
+    border-radius: 5px;
+    font-size: 0.9em;
+    border: 1px solid #ffd700;
+    pointer-events: none;
+    animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Mini-map Styling */
+#miniMap {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 200px;
+    height: 200px;
+    background: rgba(30, 30, 50, 0.8);
+    border: 2px solid #ffd700;
+    border-radius: 5px;
+    pointer-events: auto;
+    display: none;
+}
+
+#miniMap.visible {
+    display: block;
+}
+
+/* Puzzle UI */
+.puzzle-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+    pointer-events: auto;
+}
+
+.puzzle-container {
+    background: rgba(20, 24, 45, 0.95);
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 2em;
+    max-width: 600px;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+}
+
+.puzzle-container h2 {
+    color: #ffd700;
+    margin-bottom: 1em;
+}
+
+.puzzle-description {
+    color: #e0e0e0;
+    margin-bottom: 1.5em;
+    line-height: 1.6;
+}
+
+.puzzle-input {
+    width: 100%;
+    padding: 0.8em;
+    margin-bottom: 1em;
+    background: rgba(50, 50, 70, 0.8);
+    border: 1px solid #ffd700;
+    border-radius: 5px;
+    color: #e0e0e0;
+    font-size: 1em;
+}
+
+.puzzle-buttons {
+    display: flex;
+    gap: 1em;
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .furniture {
+        transform: scale(0.8);
+    }
+    
+    #miniMap {
+        width: 150px;
+        height: 150px;
+        bottom: 10px;
+        right: 10px;
+    }
+}
